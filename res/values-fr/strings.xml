@@ -98,31 +98,31 @@
     <string name="rounded_bars_summary">Utiliser des coins arrondis pour les barres du visualiseur</string>
     <!-- Always On Display -->
     <string name="always_on_display">Affichage permanent</string>
-    <string name="always_on_display_description">Gérer l\'horaire AOD et le comportement d\'écran éteint</string>
+    <string name="always_on_display_description">Gérer l\'Affichage Permanent planifié et le comportement d\'écran éteint</string>
     <string name="mode">Mode</string>
-    <string name="aod_schedule">Horaire AOD</string>
+    <string name="aod_schedule">Planification Affichage Permanent</string>
     <string name="always_on">Toujours actif</string>
     <string name="scheduled">Programmé</string>
-    <string name="aod_charge_only">Charge only</string>
-    <string name="aod_scheduled_charge">Scheduled + Charge</string>
+    <string name="aod_charge_only">Charge seulement</string>
+    <string name="aod_scheduled_charge">Planifié + Charge</string>
     <string name="schedule">Horaire</string>
     <string name="start_time">Heure de début</string>
-    <string name="start_time_summary">Quand AOD s\'active</string>
+    <string name="start_time_summary">Quand l\'Affichage Permanent s\'active</string>
     <string name="end_time">Heure de fin</string>
-    <string name="end_time_summary">Quand AOD se désactive</string>
-    <string name="when_to_show">When to Show</string>
-    <string name="aod_on_charge">AOD on Charge</string>
-    <string name="aod_on_charge_summary">Show AOD only when device is charging</string>
-    <string name="custom_schedule">Custom Schedule</string>
-    <string name="custom_schedule_summary">Enable time-based AOD schedule</string>
+    <string name="end_time_summary">Quand l\'Affichage Permanent se désactive</string>
+    <string name="when_to_show">Quand Montrer</string>
+    <string name="aod_on_charge">Affichage Permanent durant la Charge</string>
+    <string name="aod_on_charge_summary">Montrer l\'Affichage Permanent seulement durant la charge</string>
+    <string name="custom_schedule">Horaires personnalisés</string>
+    <string name="custom_schedule_summary">Activer la planification de l\'Affichage Permanent en fonction de l\'horaire</string>
     <string name="screen_off">Écran éteint</string>
-    <string name="screen_off_aod">AOD écran éteint</string>
-    <string name="screen_off_aod_summary">Garder AOD actif lorsque l\'écran s\'éteint</string>
+    <string name="screen_off_aod">l\'Affichage Permanent Écran Éteint</string>
+    <string name="screen_off_aod_summary">Garder l\'Affichage Permanent actif lorsque l\'écran s\'éteint</string>
     <string name="screen_off_aod_duration">AOD Duration</string>
     <string name="screen_off_aod_duration_summary">How long to keep AOD visible after screen off. Set to 0 to disable</string>
     <string name="seconds_short">s</string>
     <string name="screen_off_animation">Animation d\'écran éteint</string>
-    <string name="screen_off_animation_summary">Animer la transition vers AOD</string>
+    <string name="screen_off_animation_summary">Animer la transition vers l\'Affichage Permanent</string>
     <!-- UI Features -->
     <string name="user_interface">Interface utilisateur</string>
     <string name="quick_settings">Paramètres rapides</string>
@@ -220,8 +220,8 @@
     <string name="show_system_apps">Afficher les applications système</string>
     <string name="selected_count">%1$d sélectionné(s)</string>
     <!-- GameSpace -->
-    <string name="gamespace">GameSpace</string>
-    <string name="gamespace_summary">Optimisez votre expérience de jeu avec les fonctionnalités GameSpace</string>
+    <string name="gamespace">PlayPlace</string>
+    <string name="gamespace_summary">Optimisez votre expérience de jeu avec les fonctionnalités PlayPlace</string>
     <!-- AxDiagnostics -->
     <string name="diagnostics">AxDiagnostics</string>
     <string name="diagnostics_summary">System information and hardware diagnostics</string>
