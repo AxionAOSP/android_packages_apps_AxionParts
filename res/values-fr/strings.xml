@@ -98,31 +98,31 @@
     <string name="rounded_bars_summary">Utiliser des coins arrondis pour les barres du visualiseur</string>
     <!-- Always On Display -->
     <string name="always_on_display">Affichage permanent</string>
-    <string name="always_on_display_description">Gérer l\'horaire AOD et le comportement d\'écran éteint</string>
+    <string name="always_on_display_description">Gérer l\'Affichage Permanent planifié et le comportement d\'écran éteint</string>
     <string name="mode">Mode</string>
-    <string name="aod_schedule">Horaire AOD</string>
+    <string name="aod_schedule">Planification Affichage Permanent</string>
     <string name="always_on">Toujours actif</string>
     <string name="scheduled">Programmé</string>
-    <string name="aod_charge_only">Charge only</string>
-    <string name="aod_scheduled_charge">Scheduled + Charge</string>
+    <string name="aod_charge_only">Charge seulement</string>
+    <string name="aod_scheduled_charge">Planifié + Charge</string>
     <string name="schedule">Horaire</string>
     <string name="start_time">Heure de début</string>
-    <string name="start_time_summary">Quand AOD s\'active</string>
+    <string name="start_time_summary">Quand l\'Affichage Permanent s\'active</string>
     <string name="end_time">Heure de fin</string>
-    <string name="end_time_summary">Quand AOD se désactive</string>
-    <string name="when_to_show">When to Show</string>
-    <string name="aod_on_charge">AOD on Charge</string>
-    <string name="aod_on_charge_summary">Show AOD only when device is charging</string>
-    <string name="custom_schedule">Custom Schedule</string>
-    <string name="custom_schedule_summary">Enable time-based AOD schedule</string>
+    <string name="end_time_summary">Quand l\'Affichage Permanent se désactive</string>
+    <string name="when_to_show">Quand Montrer</string>
+    <string name="aod_on_charge">Affichage Permanent durant la Charge</string>
+    <string name="aod_on_charge_summary">Montrer l\'Affichage Permanent seulement durant la charge</string>
+    <string name="custom_schedule">Horaires personnalisés</string>
+    <string name="custom_schedule_summary">Activer la planification de l\'Affichage Permanent en fonction de l\'horaire</string>
     <string name="screen_off">Écran éteint</string>
-    <string name="screen_off_aod">AOD écran éteint</string>
-    <string name="screen_off_aod_summary">Garder AOD actif lorsque l\'écran s\'éteint</string>
+    <string name="screen_off_aod">l\'Affichage Permanent Écran Éteint</string>
+    <string name="screen_off_aod_summary">Garder l\'Affichage Permanent actif lorsque l\'écran s\'éteint</string>
     <string name="screen_off_aod_duration">AOD Duration</string>
     <string name="screen_off_aod_duration_summary">How long to keep AOD visible after screen off. Set to 0 to disable</string>
     <string name="seconds_short">s</string>
     <string name="screen_off_animation">Animation d\'écran éteint</string>
-    <string name="screen_off_animation_summary">Animer la transition vers AOD</string>
+    <string name="screen_off_animation_summary">Animer la transition vers l\'Affichage Permanent</string>
     <!-- UI Features -->
     <string name="user_interface">Interface utilisateur</string>
     <string name="quick_settings">Paramètres rapides</string>
@@ -220,8 +220,8 @@
     <string name="show_system_apps">Afficher les applications système</string>
     <string name="selected_count">%1$d sélectionné(s)</string>
     <!-- GameSpace -->
-    <string name="gamespace">GameSpace</string>
-    <string name="gamespace_summary">Optimisez votre expérience de jeu avec les fonctionnalités GameSpace</string>
+    <string name="gamespace">PlayPlace</string>
+    <string name="gamespace_summary">Optimisez votre expérience de jeu avec les fonctionnalités PlayPlace</string>
     <!-- AxDiagnostics -->
     <string name="diagnostics">AxDiagnostics</string>
     <string name="diagnostics_summary">System information and hardware diagnostics</string>
@@ -294,6 +294,7 @@
     <string name="target_mode_auto">Auto</string>
     <string name="target_mode_leaf_hack">Leaf ?</string>
     <string name="target_mode_cert_gen">Gen !</string>
+    <string name="auto_select">Auto-select</string>
     <!-- Play Integrity Fix -->
     <string name="play_integrity_fix">Correctif Play Integrity</string>
     <string name="play_integrity_fix_summary">Configurer l\'usurpation d\'empreinte de build</string>
@@ -301,6 +302,14 @@
     <string name="active_config">Actif : %1$s</string>
     <string name="no_config_loaded">Aucune configuration chargée</string>
     <string name="fetch_pixel_beta">Récupérer Pixel Beta</string>
+    <string name="fetch_pixel_beta_series">Fetch Pixel Beta · %1$s</string>
+    <string name="select_pixel_series">Select Pixel series</string>
+    <string name="pixel_series_all">All (Random)</string>
+    <string name="pixel_series_6">Pixel 6 series</string>
+    <string name="pixel_series_7">Pixel 7 series</string>
+    <string name="pixel_series_8">Pixel 8 series</string>
+    <string name="pixel_series_9">Pixel 9 series</string>
+    <string name="pixel_series_10">Pixel 10 series</string>
     <string name="fetching">Récupération…</string>
     <string name="fetched_model">Récupéré : %1$s</string>
     <string name="failed_message">Échec : %1$s</string>
@@ -319,6 +328,26 @@
     <string name="active_in_use">Actif - Actuellement utilisé</string>
     <string name="available_overridden">Disponible - Remplacé par une priorité supérieure</string>
     <string name="not_configured">Non configuré</string>
+    <string name="pif_flags_title">Spoofing options</string>
+    <string name="pif_flag_spoof_build_title">Spoof build fields</string>
+    <string name="pif_flag_spoof_build_summary">Apply the config\'s Build fields to DroidGuard</string>
+    <string name="pif_flag_spoof_props_title">Spoof system properties</string>
+    <string name="pif_flag_spoof_props_summary">Override fingerprint, security patch and other ro.* properties for DroidGuard</string>
+    <string name="pif_flag_spoof_provider_title">Spoof keystore provider</string>
+    <string name="pif_flag_spoof_provider_summary">Block DroidGuard from reading key attestation certificates. Usually left off when a valid keybox is installed</string>
+    <string name="pif_flag_spoof_signature_title">Spoof ROM signature</string>
+    <string name="pif_flag_spoof_signature_summary">Report a stock platform signature for the android package</string>
+    <string name="pif_flag_spoof_vending_build_title">Spoof Play Store build</string>
+    <string name="pif_flag_spoof_vending_build_summary">Apply the config\'s Build fields to the Play Store</string>
+    <string name="pif_flag_spoof_vending_sdk_title">Spoof Play Store SDK level</string>
+    <string name="pif_flag_spoof_vending_sdk_summary">Report SDK 32 to the Play Store. Only used when Play Store build spoofing is off</string>
+    <string name="pif_flag_debug_title">Debug logging</string>
+    <string name="pif_flag_debug_summary">Log every spoofed field to logcat</string>
+    <string name="pif_flag_verbose_logs_title">Verbose logs</string>
+    <string name="pif_verbose_logs_off">Désactivées</string>
+    <string name="pif_verbose_logs_basic">Basic</string>
+    <string name="pif_verbose_logs_detailed">Detailed</string>
+    <string name="pif_verbose_logs_full">Full</string>
     <!-- Security - Window Secure -->
     <string name="ignore_window_secure">Ignorer Window Secure</string>
     <string name="ignore_window_secure_summary">Autoriser les captures d\'écran et les enregistrements d\'écran dans toutes les applications</string>
