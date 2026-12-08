@@ -56,6 +56,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Key
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Upload
@@ -99,8 +100,16 @@ import android.provider.Settings
 import android.util.Base64
 import com.android.axion.compose.scaffold.AxionScaffold
 import com.android.axion.compose.sheet.BottomSheetDialog
+import java.io.ByteArrayInputStream
+import java.net.HttpURLConnection
+import java.net.URL
 import java.nio.charset.StandardCharsets
+import java.security.cert.CertificateFactory
+import java.security.cert.X509Certificate
+import java.text.SimpleDateFormat
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -108,10 +117,12 @@ import org.json.JSONObject
 private const val KEYBOX_KEY = "spoof_trickystore_keybox"
 private const val TARGET_KEY = "spoof_trickystore_target"
 private const val VENDING_PACKAGE = "com.android.vending"
+private const val MAX_IMPORT_BYTES = 256 * 1024
+private const val GOOGLE_STATUS_URL = "https://android.googleapis.com/attestation/status?encrypted=0"
 
 private val PACKAGE_REGEX = Regex("""^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$""")
 private val VALID_TARGET_MODES = setOf("AUTO", "LEAF_HACK", "GENERATE", "SKIP")
-
+private val CERT_PEM_REGEX = Regex("""-----BEGIN CERTIFICATE-----([\s\S]+?)-----END CERTIFICATE-----""")
 private val DEFAULT_TARGET_MAP: Map<String, TargetMode> by lazy {
     parseTargetList(TrickyStoreService.DEFAULT_TARGET_LIST)
 }
@@ -143,7 +154,7 @@ private fun parseTargetList(list: String?): Map<String, TargetMode> {
                 when (obj.optString("mode", "AUTO").uppercase()) {
                     "LEAF_HACK" -> result[pkg] = TargetMode.LEAF_HACK
                     "GENERATE" -> result[pkg] = TargetMode.CERT_GEN
-                    "SKIP" -> continue
+                    "SKIP" -> result[pkg] = TargetMode.SKIP
                     else -> result[pkg] = TargetMode.AUTO
                 }
             }
@@ -157,7 +168,7 @@ private fun parseTargetList(list: String?): Map<String, TargetMode> {
         when {
             t.endsWith("?") -> result[t.dropLast(1).trim()] = TargetMode.LEAF_HACK
             t.endsWith("!") -> result[t.dropLast(1).trim()] = TargetMode.CERT_GEN
-            t.endsWith("-") -> return@forEach
+            t.endsWith("-") -> result[t.dropLast(1).trim()] = TargetMode.SKIP
             else -> result[t] = TargetMode.AUTO
         }
     }
@@ -188,8 +199,48 @@ private fun validateTargetListPayload(raw: String): String {
     return text
 }
 
+private data class KeyboxSummary(
+    val algorithms: List<String>,
+    val certCount: Int,
+    val earliestExpiry: String?,
+    val serials: List<String>
+)
+
+private fun summarizeKeybox(xml: String?): KeyboxSummary? {
+    if (xml.isNullOrBlank()) return null
+    return try {
+        val factory = CertificateFactory.getInstance("X.509")
+        val algos = LinkedHashSet<String>()
+        val serials = ArrayList<String>()
+        var certCount = 0
+        var minNotAfter: java.util.Date? = null
+        CERT_PEM_REGEX.findAll(xml).forEach { match ->
+            val der = Base64.decode(match.groupValues[1].replace(Regex("\\s"), ""), Base64.DEFAULT)
+            val cert = factory.generateCertificate(ByteArrayInputStream(der)) as X509Certificate
+            certCount++
+            algos.add(cert.publicKey.algorithm.uppercase(Locale.US))
+            serials.add(cert.serialNumber.toString(16).lowercase(Locale.US))
+            serials.add(cert.serialNumber.toString())
+            val na = cert.notAfter
+            if (na != null && (minNotAfter == null || na.before(minNotAfter))) {
+                minNotAfter = na
+            }
+        }
+        if (certCount == 0) return null
+        val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        KeyboxSummary(
+            algorithms = algos.toList(),
+            certCount = certCount,
+            earliestExpiry = minNotAfter?.let { fmt.format(it) },
+            serials = serials
+        )
+    } catch (_: Exception) {
+        null
+    }
+}
+
 private fun decodeKeyboxPayload(bytes: ByteArray): String? {
-    if (bytes.isEmpty()) return null
+    if (bytes.isEmpty() || bytes.size > MAX_IMPORT_BYTES) return null
     val text = bytes.toString(StandardCharsets.UTF_8).removePrefix("\uFEFF").trim()
     if (text.isEmpty()) return null
     if (text.startsWith("<")) return text
@@ -203,12 +254,13 @@ private fun decodeKeyboxPayload(bytes: ByteArray): String? {
         null
     }
 }
+
 enum class TargetMode(val symbol: String) {
     AUTO(""),
     LEAF_HACK("?"),
     CERT_GEN("!"),
+    SKIP("-"),
 }
-
 data class AppEntry(
     val packageName: String,
     val label: String,
@@ -237,13 +289,20 @@ fun TrickyStoreContent(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var keyboxExists by remember { mutableStateOf(false) }
+    var keyboxXml by remember { mutableStateOf<String?>(null) }
+    var keyboxSummary by remember { mutableStateOf<KeyboxSummary?>(null) }
+    var revocationStatus by remember { mutableStateOf<String?>(null) }
+    var isCheckingRevocation by remember { mutableStateOf(false) }
     var targetExists by remember { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
     var showAppPicker by remember { mutableStateOf(false) }
     var targetAppCount by remember { mutableStateOf(0) }
 
     fun refreshStatus() {
-        keyboxExists = !Settings.Secure.getString(context.contentResolver, KEYBOX_KEY).isNullOrEmpty()
+        val rawKeybox = Settings.Secure.getString(context.contentResolver, KEYBOX_KEY)
+        keyboxExists = !rawKeybox.isNullOrEmpty()
+        keyboxXml = rawKeybox?.let { decodeKeyboxPayload(it.toByteArray(StandardCharsets.UTF_8)) }
+        keyboxSummary = summarizeKeybox(keyboxXml)
         val targetContent = Settings.Secure.getString(context.contentResolver, TARGET_KEY)
         val parsedTargets = parseTargetList(targetContent)
         targetExists = parsedTargets.isNotEmpty()
@@ -263,6 +322,7 @@ fun TrickyStoreContent(modifier: Modifier = Modifier) {
                     try {
                         val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
                             ?: ByteArray(0)
+                        require(bytes.size <= MAX_IMPORT_BYTES) { "Keybox file exceeds 256 KB limit" }
                         val xml = decodeKeyboxPayload(bytes)
                             ?: throw IllegalArgumentException("File is not a valid XML keybox")
                         KeyBoxManager.validate(xml)?.let { problem ->
@@ -270,6 +330,7 @@ fun TrickyStoreContent(modifier: Modifier = Modifier) {
                         }
                         val encoded = Base64.encodeToString(xml.toByteArray(StandardCharsets.UTF_8), Base64.NO_WRAP)
                         Settings.Secure.putString(context.contentResolver, KEYBOX_KEY, encoded)
+                        revocationStatus = null
 
                         val am =
                             context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
@@ -295,6 +356,23 @@ fun TrickyStoreContent(modifier: Modifier = Modifier) {
             }
         }
 
+    val keyboxExporter =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.CreateDocument("text/xml")
+        ) { uri ->
+            if (uri != null) {
+                try {
+                    val xml = keyboxXml ?: throw IllegalStateException("No keybox loaded")
+                    context.contentResolver.openOutputStream(uri)?.use { out ->
+                        out.write(xml.toByteArray(StandardCharsets.UTF_8))
+                    }
+                    Toast.makeText(context, "Keybox exported", Toast.LENGTH_SHORT).show()
+                } catch (e: Exception) {
+                    Toast.makeText(context, "Export failed: ${e.message}", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+
     val targetPicker =
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.StartActivityForResult()
@@ -302,9 +380,11 @@ fun TrickyStoreContent(modifier: Modifier = Modifier) {
             if (result.resultCode == Activity.RESULT_OK) {
                 result.data?.data?.let { uri ->
                     try {
-                        val text = context.contentResolver.openInputStream(uri)?.use { input ->
-                            input.readBytes().toString(StandardCharsets.UTF_8)
-                        } ?: ""
+                        val bytes = context.contentResolver.openInputStream(uri)?.use { input ->
+                            input.readBytes()
+                        } ?: ByteArray(0)
+                        require(bytes.size <= MAX_IMPORT_BYTES) { "Target list exceeds 256 KB limit" }
+                        val text = bytes.toString(StandardCharsets.UTF_8)
                         val validated = validateTargetListPayload(text)
                         Settings.Secure.putString(context.contentResolver, TARGET_KEY, validated)
 
@@ -385,11 +465,21 @@ fun TrickyStoreContent(modifier: Modifier = Modifier) {
             title = stringResource(R.string.keybox_management),
             icon = Icons.Default.Key,
         ) {
+            val kbSummaryText = if (keyboxExists) {
+                val info = keyboxSummary?.let { s ->
+                    val algos = s.algorithms.joinToString("+")
+                    val exp = s.earliestExpiry?.let { " · exp $it" } ?: ""
+                    "$algos (${s.certCount} certs$exp)"
+                } ?: stringResource(R.string.keybox_installed)
+                val rev = revocationStatus?.let { " · $it" } ?: ""
+                info + rev
+            } else {
+                stringResource(R.string.no_keybox_found)
+            }
+
             ClickablePreference(
                 title = stringResource(R.string.import_keybox),
-                summary =
-                    if (keyboxExists) stringResource(R.string.keybox_installed)
-                    else stringResource(R.string.no_keybox_found),
+                summary = kbSummaryText,
                 icon = Icons.Default.Upload,
                 position = PreferencePosition.Top,
                 onClick = {
@@ -400,6 +490,39 @@ fun TrickyStoreContent(modifier: Modifier = Modifier) {
                         }
                     keyboxPicker.launch(intent)
                 },
+            )
+
+            ClickablePreference(
+                title = "Check Revocation Status",
+                summary = if (isCheckingRevocation) "Querying Google revocation list…"
+                else (revocationStatus ?: "Verify certificate serials against Google CRL"),
+                icon = Icons.Default.Refresh,
+                enabled = keyboxExists && !isCheckingRevocation,
+                position = PreferencePosition.Middle,
+                onClick = {
+                    val serials = keyboxSummary?.serials.orEmpty()
+                    if (serials.isEmpty()) return@ClickablePreference
+                    scope.launch {
+                        isCheckingRevocation = true
+                        try {
+                            val status = withContext(Dispatchers.IO) {
+                                checkGoogleRevocationList(serials)
+                            }
+                            revocationStatus = status
+                        } finally {
+                            isCheckingRevocation = false
+                        }
+                    }
+                },
+            )
+
+            ClickablePreference(
+                title = "Export Keybox",
+                summary = "Save active keybox as XML",
+                icon = Icons.Default.Key,
+                enabled = keyboxExists && keyboxXml != null,
+                position = PreferencePosition.Middle,
+                onClick = { keyboxExporter.launch("keybox.xml") },
             )
 
             ClickablePreference(
@@ -765,8 +888,9 @@ fun AppListItem(app: AppEntry, onToggle: () -> Unit, onModeChange: (TargetMode) 
                                                 stringResource(R.string.target_mode_leaf_hack)
                                             TargetMode.CERT_GEN ->
                                                 stringResource(R.string.target_mode_cert_gen)
+                                            TargetMode.SKIP ->
+                                                "Skip -"
                                         },
-                                    style = MaterialTheme.typography.labelSmall,
                                 )
                             },
                         )
@@ -774,5 +898,33 @@ fun AppListItem(app: AppEntry, onToggle: () -> Unit, onModeChange: (TargetMode) 
                 }
             }
         }
+    }
+}
+
+private fun checkGoogleRevocationList(serials: List<String>): String {
+    var conn: HttpURLConnection? = null
+    return try {
+        conn = (URL(GOOGLE_STATUS_URL).openConnection() as HttpURLConnection).apply {
+            connectTimeout = 10_000
+            readTimeout = 10_000
+            useCaches = false
+        }
+        if (conn.responseCode != HttpURLConnection.HTTP_OK) {
+            return "CRL HTTP ${conn.responseCode}"
+        }
+        val body = conn.inputStream.use { it.readBytes().toString(StandardCharsets.UTF_8) }
+        val entries = JSONObject(body).optJSONObject("entries")
+            ?: return "Invalid CRL response"
+        for (serial in serials) {
+            val entry = entries.optJSONObject(serial) ?: continue
+            val status = entry.optString("status", "REVOKED").uppercase(Locale.US)
+            val reason = entry.optString("reason", "")
+            return if (reason.isNotEmpty()) "$status ($reason)" else status
+        }
+        "Valid (unrevoked)"
+    } catch (e: Exception) {
+        "CRL check failed: ${e.message}"
+    } finally {
+        conn?.disconnect()
     }
 }
