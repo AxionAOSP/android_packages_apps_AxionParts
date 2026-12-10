@@ -369,7 +369,7 @@
     <string name="app_optimization_no_apps_summary">All applications are already optimised</string>
     <string name="app_optimization_pending_apps">%1$d apps to optimise</string>
     <string name="background_manager">Background Manager</string>
-    <string name="background_manager_summary">Manage app freezing, keep-alive, and background start limits</string>
+    <string name="background_manager_summary">Gestiona la congelació d\'aplicacions i els límits d\'inici en segon pla</string>
     <string name="kernel_manager">Kernel Manager</string>
     <string name="kernel_manager_summary">Tune CPU and GPU frequency limits</string>
     <string name="ram_plus">RAM Plus</string>
