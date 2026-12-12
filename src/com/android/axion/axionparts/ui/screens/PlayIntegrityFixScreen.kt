@@ -1361,6 +1361,8 @@ private fun fetchDeviceBuilds(
             val fullTrack = listOf(trackName, trackVerName).filter { it.isNotEmpty() }.joinToString(" · ")
             val release = if (isCanary) {
                 "CANARY"
+            } else if (rc.startsWith("DP2", ignoreCase = true) || trackId.startsWith("daifuku", ignoreCase = true)) {
+                "DEV"
             } else {
                 Regex("""Android\s+(\d+)""").find(trackName)?.groupValues?.get(1) ?: "17"
             }
@@ -1430,13 +1432,16 @@ private fun selectBestBuildForDevices(
 
     if (channel == PifChannel.BETA) {
         for ((model, product, device) in ordered) {
-            otaUrlsByDevice[device]?.let { otaUrl ->
+            val builds = fetchDeviceBuilds(model, product, device, apiKey)
+            val flashBeta = builds.firstOrNull { !it.isCanary && it.isActive && it.release != "DEV" }
+                ?: builds.firstOrNull { !it.isCanary && it.isActive }
+            val otaBeta = otaUrlsByDevice[device]?.let { otaUrl ->
                 fetchPartialOtaMetadata(otaUrl)?.let { (fp, patch) ->
                     val parts = fp.split("/", ":")
                     val release = parts.getOrNull(3) ?: "17"
                     val id = parts.getOrNull(4) ?: ""
                     val inc = parts.getOrNull(5) ?: ""
-                    return CandidateBuild(
+                    CandidateBuild(
                         model = model,
                         product = product,
                         device = device,
@@ -1451,8 +1456,12 @@ private fun selectBestBuildForDevices(
                     )
                 }
             }
-            val builds = fetchDeviceBuilds(model, product, device, apiKey)
-            builds.firstOrNull { !it.isCanary && it.isActive }?.let { return it }
+            if (flashBeta != null && otaBeta != null) {
+                val flashInc = flashBeta.incremental.toLongOrNull() ?: 0L
+                val otaInc = otaBeta.incremental.toLongOrNull() ?: 0L
+                return if (flashInc >= otaInc) flashBeta else otaBeta
+            }
+            (flashBeta ?: otaBeta)?.let { return it }
         }
     }
 
