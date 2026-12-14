@@ -86,7 +86,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.android.axion.compose.preferences.ClickablePreference
 import com.android.axion.compose.preferences.ListPreference
 import com.android.axion.compose.preferences.LocalPreferencePosition
 import com.android.axion.compose.preferences.PreferenceGroup
@@ -155,7 +154,7 @@ private val DEFAULT_SPOOF_FLAGS = linkedMapOf(
     "spoofProps" to "true",
     "spoofProvider" to "false",
     "spoofSignature" to "false",
-    KEY_VENDING_BUILD to "false",
+    KEY_VENDING_BUILD to "true",
     "spoofVendingSdk" to "false",
     "DEBUG" to "false"
 )
@@ -183,13 +182,6 @@ enum class PixelSeries(
     val titleRes: Int,
     val devices: List<String>
 ) {
-    RECOMMENDED_6A(
-        id = "bluejay",
-        badge = "6a ★",
-        chipLabel = "Pixel 6a",
-        titleRes = R.string.pixel_series_6,
-        devices = listOf("bluejay")
-    ),
     ALL(
         id = "all",
         badge = "All",
@@ -242,7 +234,7 @@ enum class PixelSeries(
 
     companion object {
         fun fromId(id: String?): PixelSeries =
-            entries.firstOrNull { it.id == id } ?: RECOMMENDED_6A
+            entries.firstOrNull { it.id == id } ?: ALL
     }
 }
 
@@ -614,14 +606,7 @@ fun PlayIntegrityFixContent(
                                         PIF_SERIES_KEY,
                                         series.id
                                     )
-                                    if (series == PixelSeries.RECOMMENDED_6A) {
-                                        selectedDevice = "bluejay"
-                                        Settings.Secure.putString(
-                                            context.contentResolver,
-                                            PIF_DEVICE_KEY,
-                                            "bluejay"
-                                        )
-                                    } else if (selectedDevice.isNotEmpty()
+                                    if (selectedDevice.isNotEmpty()
                                         && series != PixelSeries.ALL
                                         && selectedDevice !in series.devices
                                     ) {
@@ -688,8 +673,6 @@ fun PlayIntegrityFixContent(
                             val sdk = resolveInitialSdkForDevice(dev)
                             val isSelected = selectedDevice == dev
                                 || (devicesInSeries.size == 1 && dev == devicesInSeries.first())
-                            val recSuffix = if (dev == "bluejay") " · Recommended ★" else ""
-                            val rkpNote = if ((sdk.toIntOrNull() ?: 32) >= 36) " · RKP keybox needed" else ""
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -714,12 +697,12 @@ fun PlayIntegrityFixContent(
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
                                     Text(
-                                        text = "$modelName ($dev)$recSuffix",
+                                        text = "$modelName ($dev)",
                                         style = MaterialTheme.typography.bodyLarge,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Text(
-                                        text = "Launch SDK $sdk$rkpNote",
+                                        text = "Launch SDK $sdk",
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -743,6 +726,8 @@ fun PlayIntegrityFixContent(
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp)
     ) {
+        val activeConfigFile = configFiles.find { it.isActive }
+
         Spacer(modifier = Modifier.height(8.dp))
         
         Card(
@@ -871,27 +856,49 @@ fun PlayIntegrityFixContent(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                OutlinedButton(
-                    onClick = {
-                        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                            addCategory(Intent.CATEGORY_OPENABLE)
-                            type = "*/*"
-                        }
-                        pifPicker.launch(intent)
-                    },
-                    enabled = !isFetching,
-                    modifier = Modifier.fillMaxWidth()
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Default.Upload, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(stringResource(R.string.import_text_verb))
+                    OutlinedButton(
+                        onClick = {
+                            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                                addCategory(Intent.CATEGORY_OPENABLE)
+                                type = "*/*"
+                            }
+                            pifPicker.launch(intent)
+                        },
+                        enabled = !isFetching,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Icon(Icons.Default.Upload, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(stringResource(R.string.import_text_verb))
+                    }
+
+                    OutlinedButton(
+                        onClick = {
+                            if (activeConfigFile != null) {
+                                deleteTargetFile = activeConfigFile.fileName
+                                showDeleteDialog = true
+                            }
+                        },
+                        enabled = !isFetching && activeConfigFile != null,
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            contentColor = MaterialTheme.colorScheme.error
+                        )
+                    ) {
+                        Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(stringResource(R.string.delete))
+                    }
                 }
             }
         }
         
         Spacer(modifier = Modifier.height(16.dp))
-
-        val activeConfigFile = configFiles.find { it.isActive }
 
         SecureSettingSwitch(
             settingKey = PIF_PHOTOS_KEY,
@@ -1087,33 +1094,6 @@ fun PlayIntegrityFixContent(
                     }
                 }
 
-                item {
-                    ClickablePreference(
-                        title = stringResource(R.string.replace),
-                        summary = stringResource(R.string.import_text_verb),
-                        icon = Icons.Default.Upload,
-                        onClick = {
-                            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                                addCategory(Intent.CATEGORY_OPENABLE)
-                                type = "*/*"
-                            }
-                            pifPicker.launch(intent)
-                        },
-                    )
-                }
-
-                item {
-                    ClickablePreference(
-                        title = stringResource(R.string.delete),
-                        summary = activeConfigFile.fileName,
-                        icon = Icons.Default.Delete,
-                        iconTint = MaterialTheme.colorScheme.error,
-                        onClick = {
-                            deleteTargetFile = activeConfigFile.fileName
-                            showDeleteDialog = true
-                        },
-                    )
-                }
             }
         }
 
@@ -1207,11 +1187,6 @@ private fun describeBuildFreshnessLines(data: Map<String, String>): List<String>
             lines.add("Security Patch: $patch (${patchAge}d old)")
         } catch (_: Exception) {
         }
-    }
-    val sdk = data["DEVICE_INITIAL_SDK_INT"]?.toIntOrNull()
-        ?: data["DEVICE"]?.let { resolveInitialSdkForDevice(it).toIntOrNull() }
-    if (sdk != null && sdk >= 36) {
-        lines.add("Note: Launch SDK $sdk (Pixel 10/11) requires an RKP keybox to pass")
     }
     return lines
 }
@@ -1473,14 +1448,58 @@ private fun selectBestBuildForDevices(
         val builds = fetchDeviceBuilds(model, product, device, apiKey)
         if (builds.isEmpty()) continue
 
+        val otaBeta = if (channel == PifChannel.AUTO) {
+            otaUrlsByDevice[device]?.let { otaUrl ->
+                fetchPartialOtaMetadata(otaUrl)?.let { (fp, patch) ->
+                    val parts = fp.split("/", ":")
+                    CandidateBuild(
+                        model = model,
+                        product = product,
+                        device = device,
+                        id = parts.getOrNull(4) ?: "",
+                        incremental = parts.getOrNull(5) ?: "",
+                        release = parts.getOrNull(3) ?: "17",
+                        trackId = "beta-ota",
+                        isCanary = false,
+                        isActive = true,
+                        explicitFingerprint = fp,
+                        explicitSecurityPatch = patch
+                    )
+                }
+            }
+        } else null
+        val flashBeta = builds.firstOrNull { !it.isCanary && it.isActive && it.release != "DEV" }
+            ?: builds.firstOrNull { !it.isCanary && it.isActive }
+        val newestBeta = if (flashBeta != null && otaBeta != null) {
+            val flashInc = flashBeta.incremental.toLongOrNull() ?: 0L
+            val otaInc = otaBeta.incremental.toLongOrNull() ?: 0L
+            if (otaInc >= flashInc) otaBeta else flashBeta
+        } else {
+            otaBeta ?: flashBeta
+        }
+
         val activeCanary = builds.firstOrNull { it.isCanary && it.isActive }
         if (activeCanary != null) {
-            if (channel == PifChannel.CANARY || !activeCanary.isExpiredCanary()) {
+            if (channel == PifChannel.CANARY) {
+                return activeCanary
+            }
+            if (!activeCanary.isExpiredCanary()) {
+                if (newestBeta != null) {
+                    val betaInc = newestBeta.incremental.toLongOrNull() ?: 0L
+                    val canaryInc = activeCanary.incremental.toLongOrNull() ?: 0L
+                    if (betaInc > canaryInc) {
+                        return newestBeta
+                    }
+                }
                 return activeCanary
             }
             if (fallbackExpiredCanary == null) {
                 fallbackExpiredCanary = activeCanary
             }
+        }
+
+        if (channel == PifChannel.AUTO && newestBeta != null && fallbackFreshBeta == null) {
+            fallbackFreshBeta = newestBeta
         }
 
         if (channel == PifChannel.AUTO && fallbackFreshBeta == null) {
@@ -1537,7 +1556,7 @@ private fun derivePatchMonth(build: CandidateBuild): String? {
     return null
 }
 
-private fun resolveInitialSdkForDevice(device: String): String = when (device) {
+private fun resolveInitialSdkForDevice(device: String, model: String = ""): String = when (device) {
     "oriole", "raven" -> "31"
     "bluejay" -> "32"
     "panther", "cheetah", "lynx", "felix", "tangorpro" -> "33"
@@ -1546,11 +1565,36 @@ private fun resolveInitialSdkForDevice(device: String): String = when (device) {
     "frankel", "blazer", "mustang", "rango" -> "36"
     "cubs", "grizzly", "kodiak", "yogi", "formosan" -> "37"
     "galago", "sasquatch", "silverback", "capuchin" -> "38"
-    else -> "32"
+    else -> {
+        val gen = Regex("""Pixel\s+(\d+)""").find(model)?.groupValues?.get(1)?.toIntOrNull()
+        if (gen != null && gen >= 10) (26 + gen).toString() else "32"
+    }
+}
+
+private fun parseFlashStationDeviceCatalog(flashHtml: String): List<Triple<String, String, String>> {
+    return try {
+        val jsUrl = Regex("""src="(https://www\.gstatic\.com/_/flashstation/_/js/[^"]+)"""")
+            .find(flashHtml)?.groupValues?.get(1) ?: return emptyList()
+        val js = URL(jsUrl).readText(StandardCharsets.UTF_8)
+        val result = mutableListOf<Triple<String, String, String>>()
+        val seen = mutableSetOf<String>()
+        Regex("""displayName:"(Pixel[^"]+)"[^}]{0,300}?la:"([a-z0-9_]+)"""")
+            .findAll(js)
+            .forEach { m ->
+                val device = m.groupValues[2].trim()
+                if (device.isEmpty() || !seen.add(device)) return@forEach
+                val rawModel = m.groupValues[1].replace(Regex("""\s*\([^)]*\)\s*$"""), "").trim()
+                val model = DEVICE_MODEL_MAP[device] ?: rawModel.ifEmpty { device }
+                result.add(Triple(model, "${device}_beta", device))
+            }
+        result
+    } catch (_: Exception) {
+        emptyList()
+    }
 }
 
 private fun fetchPifFromGoogle(
-    selectedSeries: PixelSeries = PixelSeries.RECOMMENDED_6A,
+    selectedSeries: PixelSeries = PixelSeries.ALL,
     selectedChannel: PifChannel = PifChannel.AUTO,
     specificDevice: String = ""
 ): PifFetchResult {
@@ -1583,9 +1627,16 @@ private fun fetchPifFromGoogle(
                         .toList()
                     if (pages.isEmpty()) continue
 
-                    val sortedQprs = pages.map { it.second }.distinct().sortedDescending()
-                    for (qpr in sortedQprs) {
-                        val qprPages = pages.filter { it.second == qpr }.map { it.first }.distinct()
+                    val linkedQprs = pages.map { it.second }.toSet()
+                    val probedQprs = (linkedQprs + listOf(4, 3, 2, 1, 0)).distinct().sortedDescending()
+                    for (qpr in probedQprs) {
+                        val linkedPaths = pages.filter { it.second == qpr }.map { it.first }
+                        val defaultPaths = if (qpr > 0) {
+                            listOf("/about/versions/$version/qpr$qpr/download-ota", "/about/versions/$version/qpr$qpr/download")
+                        } else {
+                            listOf("/about/versions/$version/download-ota", "/about/versions/$version/download")
+                        }
+                        val qprPages = (linkedPaths + defaultPaths).distinct()
                         for (path in qprPages) {
                             try {
                                 val html = URL("$GOOGLE_URL$path").readText(StandardCharsets.UTF_8)
@@ -1607,7 +1658,11 @@ private fun fetchPifFromGoogle(
                 }
             }
         } catch (e: Exception) {
-            Log.w(TAG, "Version page scrape failed, using known Pixel catalog fallback: ${e.message}")
+            Log.w(TAG, "Version page scrape failed, using FlashStation/known Pixel catalog fallback: ${e.message}")
+        }
+
+        parseFlashStationDeviceCatalog(flashHtml).forEach { triple ->
+            discoveredByDevice.putIfAbsent(triple.third, triple)
         }
 
         DEVICE_MODEL_MAP.forEach { (dev, model) ->
@@ -1656,7 +1711,7 @@ private fun fetchPifFromGoogle(
             }
         }
 
-        val initialSdkInt = resolveInitialSdkForDevice(build.device)
+        val initialSdkInt = resolveInitialSdkForDevice(build.device, build.model)
         val releaseDate = fetchFactoryImageReleaseDate(build.factoryImageUrl) ?: build.buildDate()
         val expiryDate = if (build.isCanary && releaseDate != null) {
             releaseDate.plusDays(CANARY_EXPIRY_DAYS)
@@ -1676,6 +1731,8 @@ private fun fetchPifFromGoogle(
             put("FINGERPRINT", fingerprint)
             put("SECURITY_PATCH", securityPatch)
             put("DEVICE_INITIAL_SDK_INT", initialSdkInt)
+            put("ro.board.first_api_level", "32")
+            put("ro.product.first_api_level", initialSdkInt)
             releaseDate?.let { put("RELEASE_DATE", it.format(DateTimeFormatter.ISO_LOCAL_DATE)) }
             expiryDate?.let { put("ESTIMATED_EXPIRY", it.format(DateTimeFormatter.ISO_LOCAL_DATE)) }
             if (trackSummary.isNotEmpty()) put("RELEASE_TRACK", trackSummary)
