@@ -7,7 +7,7 @@
     <string name="cancel">Annuler</string>
     <string name="save">Sauvegarder</string>
     <string name="delete">Supprimer</string>
-    <string name="remove">Supprimer</string>
+    <string name="remove">Retirer</string>
     <string name="add">Ajouter</string>
     <string name="edit">Modifier</string>
     <string name="replace">Remplacer</string>
@@ -25,9 +25,9 @@
     <string name="disabled">Désactivé</string>
     <string name="custom">Personnalisé</string>
     <!-- Navigation -->
-    <string name="customize">Customize</string>
-    <string name="nav_customize">Customize</string>
-    <string name="nav_essentials">Indispensables</string>
+    <string name="customize">Personnaliser</string>
+    <string name="nav_customize">Personnaliser</string>
+    <string name="nav_essentials">Essentiels</string>
     <string name="nav_performance">Performance</string>
     <string name="nav_multitasking">Multitâche</string>
     <string name="personalizations">Personalize</string>
@@ -199,7 +199,7 @@
     <!-- Dashboard -->
     <string name="features">Features</string>
     <!-- Essentials Screen -->
-    <string name="essentials">Indispensables</string>
+    <string name="essentials">Essentiels</string>
     <string name="essentials_summary">Notifications, gaming &amp; security</string>
     <string name="essential_notifications">Notifications essentielles</string>
     <string name="quicklook">QuickLook</string>
