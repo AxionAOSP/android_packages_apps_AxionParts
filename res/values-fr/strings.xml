@@ -393,7 +393,7 @@
     <string name="ram_plus_restart_now">Redémarrer</string>
     <string name="ram_plus_restart_later">Plus tard</string>
     <string name="background_manager_policy">Policy</string>
-    <string name="background_manager_apps">Apps</string>
+    <string name="background_manager_apps">Applications</string>
     <string name="background_app_policy">App policy</string>
     <string name="background_app_policy_summary">Choose how strictly background apps are handled</string>
     <string name="background_app_policy_normal">Normal</string>
@@ -473,12 +473,12 @@
     <string name="resolution_input_label">WidthxHeight (e.g. 1920x1080)</string>
     <string name="resolution_invalid_format">Invalid format. Use WxH.</string>
     <string name="resolution_max_limit_error">Resolution too high. Max is 4096x4096.</string>
-    <string name="resolution_min_limit_error">Resolution too low. Min is 640x480.</string>
-    <string name="resolution_odd_dimension_error">Width and height must be even numbers.</string>
+    <string name="resolution_min_limit_error">Résolution trop basse. Minimum 640x480.</string>
+    <string name="resolution_odd_dimension_error">La largeur et la hauteur doivent être des nombres pairs.</string>
     <string name="resolution_aspect_error">Format d\'image non pris en charge. Gardez-le entre 1:2 et 3:1.</string>
     <string name="action_apply">Appliquer</string>
     <string name="action_cancel">Annuler</string>
-    <string name="action_reset_default">Reset to Default</string>
+    <string name="action_reset_default">Réinitialiser à la valeur par défaut</string>
     <!-- Dynamic Bar -->
     <string name="dynamic_bar">Dynamic Bar</string>
     <string name="dynamic_bar_summary">Smart status bar chip for live events</string>
@@ -488,7 +488,7 @@
     <string name="dynamic_bar_keyguard_enable_summary">Show the Dynamic Bar chip on the lock screen with controls and quick actions</string>
     <string name="dynamic_bar_keyguard_hide_media">Hide lock screen media player</string>
     <string name="dynamic_bar_keyguard_hide_media_summary">Hide the default lock screen media player when the Dynamic Bar chip is active</string>
-    <string name="dynamic_bar_events">Events</string>
+    <string name="dynamic_bar_events">Évènements</string>
     <string name="dynamic_bar_events_summary">Choose which events appear in the Dynamic Bar</string>
     <string name="dynamic_bar_event_audio_recording">Audio Recording</string>
     <string name="dynamic_bar_event_audio_recording_summary">Voice recorder and audio capture</string>
@@ -506,7 +506,7 @@
     <string name="dynamic_bar_event_charging_summary">Battery level when plugged in</string>
     <string name="dynamic_bar_event_bluetooth">Bluetooth</string>
     <string name="dynamic_bar_event_bluetooth_summary">Device connection status</string>
-    <string name="dynamic_bar_event_hotspot">Hotspot</string>
+    <string name="dynamic_bar_event_hotspot">Partage de connexion</string>
     <string name="dynamic_bar_event_hotspot_summary">Mobile hotspot active indicator</string>
     <string name="dynamic_bar_event_ringer">Ringer Mode</string>
     <string name="dynamic_bar_event_ringer_summary">Silent, vibrate, and ring mode changes</string>
@@ -675,7 +675,7 @@
     <string name="routines_longitude_hint">Longitude</string>
     <string name="routines_radius_hint">Radius (meters)</string>
     <string name="routines_location_near">Location Near</string>
-    <string name="routines_sensor_camera">Camera</string>
+    <string name="routines_sensor_camera">Appareil photo</string>
     <string name="routines_sensor_microphone">Microphone</string>
     <string name="routines_nfc_tag">NFC Tag</string>
     <string name="routines_nfc_tag_id_hint">Tag ID / UID (e.g. 04:A1:B2:C3:D4)</string>
@@ -710,13 +710,13 @@
         <item quantity="one">Exported %1$d routine</item>
         <item quantity="other">Exported %1$d routines</item>
     </plurals>
-    <string name="ax_bravia_engine">AxBravia Engine</string>
+    <string name="ax_bravia_engine">Moteur de rendu AxBravia</string>
     <string name="ax_bravia_engine_summary">Color enhancement and sharpening</string>
     <string name="ax_bravia_engine_mode">Enhancement mode</string>
     <string name="ax_bravia_engine_off">Désactivées</string>
-    <string name="ax_bravia_engine_vivid">Vivid</string>
-    <string name="ax_bravia_engine_natural">Natural</string>
-    <string name="ax_bravia_engine_cinema">Cinema</string>
+    <string name="ax_bravia_engine_vivid">Vif</string>
+    <string name="ax_bravia_engine_natural">Naturel</string>
+    <string name="ax_bravia_engine_cinema">Cinéma</string>
     <plurals name="max_apps_selected">
         <item quantity="one">You can select up to %1$d app</item>
         <item quantity="other">You can select up to %1$d apps</item>
