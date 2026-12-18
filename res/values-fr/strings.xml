@@ -391,7 +391,7 @@
     <string name="ram_plus_restart_title">Redémarrage requis</string>
     <string name="ram_plus_restart_message">Redémarrez votre appareil pour appliquer la nouvelle taille RAM Plus.</string>
     <string name="ram_plus_restart_now">Redémarrer</string>
-    <string name="ram_plus_restart_later">Later</string>
+    <string name="ram_plus_restart_later">Plus tard</string>
     <string name="background_manager_policy">Policy</string>
     <string name="background_manager_apps">Apps</string>
     <string name="background_app_policy">App policy</string>
@@ -424,12 +424,12 @@
     <!-- Performance Formats -->
     <string name="mhz_format">%1$d MHz</string>
     <!-- Quick Settings Tile -->
-    <string name="qs_tile_pc_mode">PC Mode</string>
+    <string name="qs_tile_pc_mode">Mode PC</string>
     <string name="qs_tile_on">Activées</string>
     <string name="qs_tile_off">Désactivées</string>
     <!-- Multitasking Screen -->
     <string name="multitasking">Multitâche</string>
-    <string name="multitasking_summary">Sidebar &amp; PC mode</string>
+    <string name="multitasking_summary">Barre latérale &amp; mode PC</string>
     <string name="edge_features">Fonctionnalités des bords</string>
     <string name="sidebar">Barre latérale</string>
     <string name="sidebar_summary">Accès rapide à vos applications préférées depuis le bord</string>
@@ -447,19 +447,19 @@
     <string name="dual_apps_creating">Setting up Dual Space…</string>
     <string name="dual_apps_search_hint">Rechercher dans les applications</string>
     <!-- PC Mode Settings -->
-    <string name="pc_mode">PC Mode</string>
-    <string name="pc_mode_settings">PC Mode Settings</string>
+    <string name="pc_mode">Mode PC</string>
+    <string name="pc_mode_settings">Paramètres du mode PC</string>
     <string name="pc_mode_summary">Configure screen resolution and behavior</string>
-    <string name="pc_mode_title">PC Mode</string>
+    <string name="pc_mode_title">Mode PC</string>
     <string name="pref_category_general">Général</string>
     <string name="pref_category_display">Display</string>
     <string name="pref_category_taskbar">Taskbar</string>
-    <string name="pref_enable_pc_mode_title">Enable PC Mode</string>
-    <string name="pref_enable_pc_mode_summary">Enable desktop-like experience</string>
+    <string name="pref_enable_pc_mode_title">Activer le mode PC</string>
+    <string name="pref_enable_pc_mode_summary">Active une expérience de PC de bureau</string>
     <string name="pref_taskbar_timeout_title">Auto-hide timeout</string>
     <string name="pref_taskbar_timeout_summary">Duration before taskbar hides automatically</string>
-    <string name="pref_pc_mode_screen_off_title">Turn off internal screen</string>
-    <string name="pref_pc_mode_screen_off_summary">Turn off the device screen when PC Mode is active on an external display</string>
+    <string name="pref_pc_mode_screen_off_title">Éteindre l\'écran interne</string>
+    <string name="pref_pc_mode_screen_off_summary">Éteindre l\'écran de l\'appareil quand le mode PC est actif sur un écran externe</string>
     <string name="pref_pc_mode_secondary_only_title">Secondary display only</string>
     <string name="pref_pc_mode_secondary_only_summary">Run PC Mode only on the external display without changing the main display</string>
     <!-- Resolution Settings -->
@@ -476,7 +476,7 @@
     <string name="resolution_min_limit_error">Resolution too low. Min is 640x480.</string>
     <string name="resolution_odd_dimension_error">Width and height must be even numbers.</string>
     <string name="resolution_aspect_error">Format d\'image non pris en charge. Gardez-le entre 1:2 et 3:1.</string>
-    <string name="action_apply">Apply</string>
+    <string name="action_apply">Appliquer</string>
     <string name="action_cancel">Annuler</string>
     <string name="action_reset_default">Reset to Default</string>
     <!-- Dynamic Bar -->
