@@ -745,7 +745,7 @@
     <string name="keywords_background_manager">фоновый менеджер, заморозка, заморозка приложений, лимиты</string>
     <string name="keywords_bravia">движок bravia, движок отображения, улучшение цвета, изображение, качество видео, повышение резкости, яркость</string>
     <string name="keywords_dynamic_bar">Динамический бар, Динамический остров, Индикатор строки состояния, Живые Активности, Эвенты, Индикатор уведомления</string>
-    <string name="keywords_essentials">основные функции, быстрый просмотр, быстрый просмотр на экране блокировки, важные уведомления, отключить флаг безопасности окна</string>
+    <string name="keywords_essentials">essentials, quicklook, lockscreen quick look, essential notifications, essential contacts, disable window secure flag</string>
     <string name="keywords_multitasking">мультизадачность, боковая панель, режим пк</string>
     <string name="keywords_themes">Темы, Магазин Тем, Иконки, Форма, Стиль волн</string>
     <string name="keywords_gamespace">Игровое пространство, игровой режим, игровой оверлей, игровой бустер</string>
