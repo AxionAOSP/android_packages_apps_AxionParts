@@ -736,7 +736,7 @@
     <string name="keywords_background_manager">バックグラウンドマネージャー、フリーズ、アプリ冷凍庫、制限</string>
     <string name="keywords_bravia">Bravia エンジン、ディスプレイエンジン、色強化、画像、動画品質、シャープ、鮮やか</string>
     <string name="keywords_dynamic_bar">ダイナミックバー、Dynamic Island、ステータスバーチップ、ライブアクティビティ、イベント、通知チップ</string>
-    <string name="keywords_essentials">essentials、クイックルック、ロック画面のクイックルック、重要な通知、ウィンドウの安全なフラグを無効</string>
+    <string name="keywords_essentials">essentials, quicklook, lockscreen quick look, essential notifications, essential contacts, disable window secure flag</string>
     <string name="keywords_multitasking">マルチタスク、サイドバー、PC モード</string>
     <string name="keywords_themes">テーマ、テーマストア、アイコン、形、スタイル、波形</string>
     <string name="keywords_gamespace">ゲームスペース、ゲームモード、ゲームオーバーレイ、ゲームブースター</string>
