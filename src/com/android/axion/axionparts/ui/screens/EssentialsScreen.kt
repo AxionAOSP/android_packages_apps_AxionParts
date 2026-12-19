@@ -53,7 +53,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
-import com.android.axion.axionparts.ui.components.EssentialAppsPreference
+import com.axion.essentials.ui.EssentialNotificationsGroup
 import com.android.axion.compose.preferences.ClickablePreference
 import com.android.axion.compose.preferences.PreferenceGroup
 import com.android.axion.compose.preferences.SecureSettingSwitch
@@ -150,9 +150,7 @@ private fun EssentialsContent(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        PreferenceGroup(title = stringResource(R.string.essential_notifications)) {
-            item { EssentialAppsPreference(onNavigateToAppPicker = onNavigateToAppPicker) }
-        }
+        EssentialNotificationsGroup(onNavigateToAppPicker = onNavigateToAppPicker)
 
         Spacer(modifier = Modifier.height(12.dp))
 

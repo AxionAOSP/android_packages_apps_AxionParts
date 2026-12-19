@@ -17,25 +17,21 @@
 package com.android.axion.axionparts.ui.components
 
 import android.content.ContentResolver
-import android.provider.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import com.android.axion.axionparts.R
-import com.android.axion.compose.preferences.AppListPreference
 import com.android.axion.compose.preferences.LocalPreferencePosition
 import com.android.axion.compose.preferences.PreferencePosition
+import com.axion.essentials.EssentialContactCodec
+import com.axion.essentials.EssentialKeys
+import com.axion.essentials.ui.EssentialAppsPreference as SdkEssentialAppsPreference
 
-const val ESSENTIAL_APP_LIST_KEY = "essential_app_list"
+const val ESSENTIAL_APP_LIST_KEY = EssentialKeys.KEY_ESSENTIAL_PACKAGES
 
-fun getEssentialApps(contentResolver: ContentResolver): Set<String> {
-    val savedList = Settings.Secure.getString(contentResolver, ESSENTIAL_APP_LIST_KEY) ?: ""
-    return if (savedList.isEmpty()) emptySet()
-    else savedList.split(",").filter { it.isNotEmpty() }.toSet()
-}
+fun getEssentialApps(contentResolver: ContentResolver): Set<String> =
+    EssentialContactCodec.getApps(contentResolver)
 
 fun saveEssentialApps(contentResolver: ContentResolver, packages: Set<String>) {
-    Settings.Secure.putString(contentResolver, ESSENTIAL_APP_LIST_KEY, packages.joinToString(","))
+    EssentialContactCodec.saveApps(contentResolver, packages)
 }
 
 @Composable
@@ -44,14 +40,9 @@ fun EssentialAppsPreference(
     onNavigateToAppPicker: (selectedApps: Set<String>) -> Unit,
     position: PreferencePosition = LocalPreferencePosition.current,
 ) {
-    AppListPreference(
-        settingKey = ESSENTIAL_APP_LIST_KEY,
-        title = stringResource(R.string.essential_notifications),
-        description = stringResource(R.string.selected_apps_description),
-        emptyText = stringResource(R.string.no_apps_selected),
-        addButtonText = stringResource(R.string.add_apps),
-        onAddClicked = onNavigateToAppPicker,
-        position = position,
+    SdkEssentialAppsPreference(
         modifier = modifier,
+        onNavigateToAppPicker = onNavigateToAppPicker,
+        position = position,
     )
 }

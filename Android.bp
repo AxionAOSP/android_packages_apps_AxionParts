@@ -37,6 +37,8 @@ android_library {
         "gson-prebuilt-jar-2.9.1",
         "ax_compose",
         "ax_dexopt",
+        "ax_essentials_common",
+        "ax_essentials_ui",
         "androidx.graphics_graphics-shapes",
     ],
 
