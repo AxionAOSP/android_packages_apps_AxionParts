@@ -48,10 +48,10 @@
     <string name="enable_edge_light">Activer l\'éclairage des bords</string>
     <string name="edge_light_summary">Afficher des effets lumineux sur les bords de l\'écran pour les notifications</string>
     <string name="edge_light_appearance">Apparence</string>
-    <string name="edge_light_spread">Glow spread</string>
-    <string name="edge_light_spread_summary">How far inward the glow extends from the edge</string>
-    <string name="edge_light_intensity">Glow intensity</string>
-    <string name="edge_light_intensity_summary">Peak brightness of the glow effect</string>
+    <string name="edge_light_spread">Propagation de la lueur</string>
+    <string name="edge_light_spread_summary">Distance d\'extension de la lueur vers l\'intérieur depuis le bord</string>
+    <string name="edge_light_intensity">Intensité de la lueur</string>
+    <string name="edge_light_intensity_summary">Luminosité maximale de l\'effet de lueur</string>
     <string name="color_mode">Mode couleur</string>
     <string name="notification_accent">Accent des notifications</string>
     <string name="custom_color">Couleur personnalisée</string>
