@@ -736,7 +736,7 @@
     <string name="keywords_background_manager">background manager, freeze, app freezer, limits</string>
     <string name="keywords_bravia">bravia engine, display engine, color enhancement, image, video quality, sharpening, vivid</string>
     <string name="keywords_dynamic_bar">dynamic bar, dynamic island, status bar chip, live activities, events, notification chip</string>
-    <string name="keywords_essentials">essentials, quicklook, lockscreen quick look, essential notifications, disable window secure flag</string>
+    <string name="keywords_essentials">essentials, quicklook, lockscreen quick look, essential notifications, essential contacts, disable window secure flag</string>
     <string name="keywords_multitasking">multitasking, sidebar, pc mode</string>
     <string name="keywords_themes">themes, theme store, icons, shapes, styles, waveforms</string>
     <string name="keywords_gamespace">gamespace, gaming mode, gaming overlay, game booster</string>
