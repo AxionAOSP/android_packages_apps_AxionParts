@@ -53,11 +53,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
-import com.axion.essentials.ui.EssentialNotificationsGroup
 import com.android.axion.compose.preferences.ClickablePreference
 import com.android.axion.compose.preferences.PreferenceGroup
 import com.android.axion.compose.preferences.SecureSettingSwitch
 import com.android.axion.compose.scaffold.AxionScaffold
+import com.axion.essentials.ui.EssentialContactPickerScreen
+import com.axion.essentials.ui.EssentialNotificationsGroup
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -96,12 +97,16 @@ fun EssentialsScreen(
                     EssentialsContent(
                         modifier = Modifier.padding(innerPadding),
                         onNavigateToAppPicker = onNavigateToAppPicker,
+                        onNavigateToContactPicker = { currentSubScreen = "essential_contacts_picker" },
                         onNavigateToTrickyStore = { currentSubScreen = "trickystore" },
                         onNavigateToPlayIntegrityFix = { currentSubScreen = "playintegrityfix" },
                         onNavigateToAppSpoofing = { currentSubScreen = "appspoofing" },
                         onNavigateToDualApps = { currentSubScreen = "dual_apps" },
                     )
                 }
+            }
+            "essential_contacts_picker" -> {
+                EssentialContactPickerScreen(onBackClick = { currentSubScreen = null })
             }
             "trickystore" -> {
                 TrickyStoreScreen(onBackClick = { currentSubScreen = null })
@@ -123,6 +128,7 @@ fun EssentialsScreen(
 private fun EssentialsContent(
     modifier: Modifier = Modifier,
     onNavigateToAppPicker: (selectedApps: Set<String>) -> Unit = {},
+    onNavigateToContactPicker: () -> Unit = {},
     onNavigateToTrickyStore: () -> Unit = {},
     onNavigateToPlayIntegrityFix: () -> Unit = {},
     onNavigateToAppSpoofing: () -> Unit = {},
@@ -150,7 +156,10 @@ private fun EssentialsContent(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        EssentialNotificationsGroup(onNavigateToAppPicker = onNavigateToAppPicker)
+        EssentialNotificationsGroup(
+            onNavigateToAppPicker = onNavigateToAppPicker,
+            onNavigateToContactPicker = onNavigateToContactPicker,
+        )
 
         Spacer(modifier = Modifier.height(12.dp))
 
