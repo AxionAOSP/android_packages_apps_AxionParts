@@ -754,4 +754,6 @@
     <string name="keywords_kernel_manager">менеджер ядра, частота процесора, частота відеокарти, регулятор, налаштування, розгін, зниження тактової частоти</string>
     <string name="keywords_ram_plus">додавання оперативки, файл підвантаження, zram, віртуальна оперативка, віртуальна пам’ять, розширення пам’яті</string>
     <string name="keywords_app_optimization">оптимізація застосунків, odex, прискорення роботи, dexopt, швидкість запуску, попередня компіляція</string>
+    <string name="device_extras_title">Device features</string>
+    <string name="device_extras_summary">Hardware and device-specific settings</string>
 </resources>
