@@ -745,4 +745,6 @@
     <string name="keywords_kernel_manager">カーネルマネージャー、CPU周波数、GPU周波数、ガバナー、チューニング、オーバークロック、アンダークロック</string>
     <string name="keywords_ram_plus">メモリ拡張、スワップ、ZRAM、仮想RAM、仮想メモリ、RAM plus</string>
     <string name="keywords_app_optimization">アプリの最適化、Odex、スピードアップ、dexopt、起動速度、プリコンパイル</string>
+    <string name="device_extras_title">Device features</string>
+    <string name="device_extras_summary">Hardware and device-specific settings</string>
 </resources>
