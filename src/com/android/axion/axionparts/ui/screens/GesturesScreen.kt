@@ -48,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
+import com.android.axion.axionparts.device.PersonalizeSlot
 import com.android.axion.axionparts.ui.components.FeatureCard
 import com.android.axion.compose.preferences.*
 import com.android.axion.compose.scaffold.AxionScaffold
@@ -164,6 +165,8 @@ private fun GesturesMainContent(
                 modifier = Modifier.weight(1f),
             )
         }
+
+        MaintainerPartsSection(slot = PersonalizeSlot.GESTURES)
 
         Spacer(modifier = Modifier.height(32.dp))
     }

@@ -21,6 +21,7 @@ import android.database.MatrixCursor
 import android.provider.SearchIndexablesProvider
 import android.provider.SearchIndexablesContract.*
 import com.android.axion.axionparts.R
+import com.android.axion.axionparts.device.DevicePartsRegistry
 
 class PartsSearchIndexablesProvider : SearchIndexablesProvider() {
 
@@ -45,6 +46,24 @@ class PartsSearchIndexablesProvider : SearchIndexablesProvider() {
             ref[COLUMN_INDEX_RAW_INTENT_TARGET_PACKAGE] = feature.targetPackage ?: context.packageName
             ref[COLUMN_INDEX_RAW_INTENT_TARGET_CLASS] = feature.targetClass ?: "com.android.axion.axionparts.DashboardActivity"
             ref[COLUMN_INDEX_RAW_KEY] = feature.key
+            cursor.addRow(ref)
+        }
+
+        for (entry in DevicePartsRegistry.queryAll(context, resolveDynamicSummaries = false)) {
+            val ref = arrayOfNulls<Any>(INDEXABLES_RAW_COLUMNS.size)
+            val summary = entry.summary.ifBlank { context.getString(R.string.device_extras_summary) }
+            ref[COLUMN_INDEX_RAW_TITLE] = entry.title
+            ref[COLUMN_INDEX_RAW_SUMMARY_ON] = summary
+            ref[COLUMN_INDEX_RAW_SUMMARY_OFF] = summary
+            ref[COLUMN_INDEX_RAW_KEYWORDS] =
+                entry.keywords.ifBlank {
+                    "${entry.title}, ${context.getString(R.string.device_extras_title)}"
+                }
+            ref[COLUMN_INDEX_RAW_SCREEN_TITLE] = context.getString(R.string.personalizations)
+            ref[COLUMN_INDEX_RAW_INTENT_ACTION] = entry.intentAction
+            ref[COLUMN_INDEX_RAW_INTENT_TARGET_PACKAGE] = entry.componentName.packageName
+            ref[COLUMN_INDEX_RAW_INTENT_TARGET_CLASS] = entry.componentName.className
+            ref[COLUMN_INDEX_RAW_KEY] = entry.key
             cursor.addRow(ref)
         }
 

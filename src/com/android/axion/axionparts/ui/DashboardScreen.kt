@@ -64,6 +64,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.android.axion.axionparts.R
+import com.android.axion.axionparts.device.PersonalizeSlot
+import com.android.axion.axionparts.device.rememberDeviceParts
 import com.android.axion.axionparts.ui.components.*
 import com.android.axion.axionparts.ui.screens.*
 import com.android.axion.axionparts.ui.screens.routines.RoutinesScreen
@@ -220,6 +222,7 @@ private fun DashboardContent(
 ) {
     val context = LocalContext.current
     val activity = context as? Activity
+    val deviceExtras by rememberDeviceParts(PersonalizeSlot.DEVICE_EXTRAS)
 
     AxionScaffold(
         title = stringResource(R.string.personalizations),
@@ -426,6 +429,16 @@ private fun DashboardContent(
                     }
                 }
 
+                if (deviceExtras.isNotEmpty()) {
+                    item(key = "deviceExtras") {
+                        DeviceExtrasDashboardBanner(
+                            entries = deviceExtras,
+                            onOpenHub = { onNavigateToDetail("device_extras") },
+                            modifier = Modifier.then(revealModifier),
+                        )
+                    }
+                }
+
                 item(key = "navigationBars") {
                     Spacer(
                         modifier =
@@ -496,6 +509,7 @@ private fun DetailScreen(
             )
         "multitasking" -> MultitaskingScreen(onBackClick = onBackClick)
         "dual_apps" -> DualAppsScreen(onBackClick = onBackClick)
+        "device_extras" -> DeviceExtrasScreen(onBackClick = onBackClick)
     }
 }
 
@@ -556,6 +570,7 @@ private fun DetailPaneContent(
             )
         "multitasking" -> MultitaskingScreen(onBackClick = onClose)
         "dual_apps" -> DualAppsScreen(onBackClick = onClose)
+        "device_extras" -> DeviceExtrasScreen(onBackClick = onClose)
     }
 }
 

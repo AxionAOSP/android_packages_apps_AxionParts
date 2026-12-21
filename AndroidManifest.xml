@@ -47,6 +47,7 @@
                 <action android:name="com.android.axion.axionparts.action.KERNEL_MANAGER" />
                 <action android:name="com.android.axion.axionparts.action.RAM_PLUS" />
                 <action android:name="com.android.axion.axionparts.ACTION_APP_OPTIMIZATION" />
+                <action android:name="com.android.axion.axionparts.action.DEVICE_EXTRAS" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>

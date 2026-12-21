@@ -39,6 +39,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
+import com.android.axion.axionparts.device.PersonalizeSlot
 import com.android.axion.axionparts.ui.components.SwitchFeatureCard
 import com.android.axion.compose.preferences.SettingsType
 import com.android.axion.compose.preferences.rememberSettingBoolean
@@ -101,6 +102,8 @@ fun SoundFeaturesScreen(onBackClick: () -> Unit) {
                     modifier = Modifier.weight(1f),
                 )
             }
+
+            MaintainerPartsSection(slot = PersonalizeSlot.SOUND)
 
             Spacer(modifier = Modifier.height(32.dp))
         }

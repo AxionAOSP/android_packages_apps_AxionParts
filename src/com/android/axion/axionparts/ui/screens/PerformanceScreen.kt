@@ -42,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.android.axion.axionparts.R
+import com.android.axion.axionparts.device.PersonalizeSlot
 import com.android.axion.compose.preferences.FeatureCard
 import com.android.axion.compose.scaffold.AxionScaffold
 
@@ -168,6 +169,8 @@ private fun PerformanceContent(
                 Spacer(modifier = Modifier.weight(1f))
             }
         }
+
+        MaintainerPartsSection(slot = PersonalizeSlot.PERFORMANCE)
 
         Spacer(modifier = Modifier.height(32.dp))
     }

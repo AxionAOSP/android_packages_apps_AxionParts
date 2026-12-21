@@ -56,6 +56,7 @@ class DashboardActivity : ComponentActivity() {
             "com.android.axion.axionparts.action.KERNEL_MANAGER" -> "kernel_manager"
             "com.android.axion.axionparts.action.RAM_PLUS" -> "ram_plus"
             "com.android.axion.axionparts.ACTION_APP_OPTIMIZATION" -> "app_optimization"
+            "com.android.axion.axionparts.action.DEVICE_EXTRAS" -> "device_extras"
             else -> null
         }
 
