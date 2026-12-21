@@ -754,4 +754,6 @@
     <string name="keywords_kernel_manager">диспетчер ядра, частота cpu, частота gpu, режим, настройка, overclock, underclock</string>
     <string name="keywords_ram_plus">ОЗУ Плюс, Свап, Зрам, Виртуальная памяьь, Расширение памяти</string>
     <string name="keywords_app_optimization">оптимизация приложений, odex, ускорение, dexopt, скорость запуска, предварительная компиляция</string>
+    <string name="device_extras_title">Device features</string>
+    <string name="device_extras_summary">Hardware and device-specific settings</string>
 </resources>
