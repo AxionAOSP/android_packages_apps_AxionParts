@@ -70,8 +70,8 @@
     <string name="appearance">Apparence</string>
     <string name="blur_level">Niveau de flou</string>
     <string name="blur_level_summary">Ajuster l\'intensité du flou de la pochette d\'album</string>
-    <string name="art_style">Art Style</string>
-    <string name="art_style_summary">Choose how album art is displayed on the lockscreen</string>
+    <string name="art_style">Style de la pochette</string>
+    <string name="art_style_summary">Choisir comment la pochette d\'album</string>
     <string name="art_style_blur">Blur Background</string>
     <string name="art_style_concept">Art Card</string>
     <!-- Pulse Visualizer -->
