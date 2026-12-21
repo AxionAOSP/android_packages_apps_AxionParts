@@ -143,7 +143,9 @@ private fun KernelManagerContent(modifier: Modifier = Modifier) {
         (0 until resolvedClusterCount).map { index ->
             val role = clusterRole(index, resolvedClusterCount)
             val availableFreqs = clusterAvailableFreqs.getOrNull(index).orEmpty()
-            val coresStr = flow.getString(clusterCoresKey(index))
+            val coresStr =
+                flow.getString("ax_cpu_cluster_${index}_cores")
+                    .ifEmpty { flow.getString(clusterCoresKey(index, resolvedClusterCount)) }
             val coreLabel = if (coresStr.isNotEmpty()) formatCoresLabel(coresStr) else ""
             ClusterConfig(
                 name =
@@ -206,10 +208,13 @@ private fun ClusterGroup(
     onKernelControlsChanged: () -> Unit,
 ) {
     val secureFlow = rememberSettingsFlow(SettingsType.SECURE)
-    val minDefault = cluster.minControl?.currentValue
-        ?: cluster.availableFreqs.firstOrNull()
-        ?: 0
-    val maxDefault = cluster.maxControl?.currentValue ?: cluster.maxFreq
+    val minDefault =
+        cluster.minControl?.currentValue?.takeIf { it > 0 }
+            ?: cluster.availableFreqs.firstOrNull()
+            ?: 0
+    val maxDefault =
+        cluster.maxControl?.currentValue?.takeIf { it > 0 }
+            ?: cluster.maxFreq
     val currentMinFreq by rememberSettingInt(cluster.minFreqKey, SettingsType.SECURE, minDefault)
     val currentMaxFreq by rememberSettingInt(cluster.maxFreqKey, SettingsType.SECURE, maxDefault)
 
@@ -315,15 +320,15 @@ private fun KernelFrequencyPreference(
 }
 
 private fun String.toFrequencyList(): List<Int> =
-    split(",").mapNotNull { it.trim().toIntOrNull() }
+    split(',', ' ').mapNotNull { it.trim().toIntOrNull() }
 
 private fun clusterFreqsKey(index: Int): String =
     "$CPU_CLUSTER_FREQS_PREFIX$index$CPU_CLUSTER_FREQS_SUFFIX"
 
-private fun clusterCoresKey(index: Int): String = when (index) {
-    0 -> "ax_cpu_small_cores"
-    1 -> "ax_cpu_big_cores"
-    2 -> "ax_cpu_prime_cores"
+private fun clusterCoresKey(index: Int, clusterCount: Int): String = when {
+    index == 0 -> "ax_cpu_small_cores"
+    isPrimeCluster(index, clusterCount) -> "ax_cpu_prime_cores"
+    index == 1 -> "ax_cpu_big_cores"
     else -> "ax_cpu_cluster_${index}_cores"
 }
 
