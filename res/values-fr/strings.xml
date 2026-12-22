@@ -344,7 +344,7 @@
     <string name="pif_flag_debug_title">Debug logging</string>
     <string name="pif_flag_debug_summary">Log every spoofed field to logcat</string>
     <string name="pif_flag_verbose_logs_title">Verbose logs</string>
-    <string name="pif_verbose_logs_off">Désactivées</string>
+    <string name="pif_verbose_logs_off">Désactivé</string>
     <string name="pif_verbose_logs_basic">Basic</string>
     <string name="pif_verbose_logs_detailed">Detailed</string>
     <string name="pif_verbose_logs_full">Full</string>
@@ -373,20 +373,20 @@
     <string name="kernel_manager">Kernel Manager</string>
     <string name="kernel_manager_summary">Tune CPU and GPU frequency limits</string>
     <string name="ram_plus">RAM Plus</string>
-    <string name="ram_plus_summary">Extend available memory with internal storage</string>
+    <string name="ram_plus_summary">Étendre la mémoire disponible avec le stockage interne</string>
     <string name="ram_plus_configuration">Configuration</string>
     <string name="ram_plus_size">Taille RAM Plus</string>
-    <string name="ram_plus_off">Désactivées</string>
+    <string name="ram_plus_off">Désactivé</string>
     <string name="ram_plus_size_gb">%1$d Go</string>
-    <string name="ram_plus_status">Current status</string>
+    <string name="ram_plus_status">État actuel</string>
     <string name="ram_plus_active_size">Actif : %1$d Go</string>
     <string name="ram_plus_restart_pending">La taille sélectionnée sera appliquée après redémarrage</string>
     <string name="ram_plus_unsupported">Non pris en charge sur cet appareil</string>
     <string name="ram_plus_encryption_required">Chiffrement du stockage requis</string>
-    <string name="ram_plus_zram_not_ready">Zram was not ready during setup</string>
+    <string name="ram_plus_zram_not_ready">Zram n\'était pas prête lors de la configuration</string>
     <string name="ram_plus_insufficient_space">Pas assez de stockage libre</string>
-    <string name="ram_plus_priority_error">RAM Plus could not be placed after zram</string>
-    <string name="ram_plus_setup_failed">RAM Plus setup failed</string>
+    <string name="ram_plus_priority_error">RAM Plus n\'a pas pu être placée après zram</string>
+    <string name="ram_plus_setup_failed">Échec de la configuration de RAM Plus</string>
     <string name="ram_plus_warning">RAM Plus uses storage-backed swap to keep more inactive apps available. Internal storage is slower than physical RAM and receives additional writes.</string>
     <string name="ram_plus_restart_title">Redémarrage requis</string>
     <string name="ram_plus_restart_message">Redémarrez votre appareil pour appliquer la nouvelle taille RAM Plus.</string>
@@ -397,7 +397,7 @@
     <string name="background_app_policy">App policy</string>
     <string name="background_app_policy_summary">Choose how strictly background apps are handled</string>
     <string name="background_app_policy_normal">Normal</string>
-    <string name="background_app_policy_aggressive">Aggressive</string>
+    <string name="background_app_policy_aggressive">Agressif</string>
     <string name="freezer_level">Freezer level</string>
     <string name="freezer_level_summary">Select how the background freezer should run</string>
     <string name="freezer_level_disabled">Désactivé</string>
@@ -413,20 +413,20 @@
     <!-- CPU Clusters -->
     <string name="little_cluster">Petit cluster</string>
     <string name="big_cluster">Grand cluster</string>
-    <string name="cpu_cluster">CPU Cluster %1$d</string>
+    <string name="cpu_cluster">Cluster CPU %1$d</string>
     <string name="prime_cluster">Cluster Prime</string>
     <string name="minimum_frequency">Fréquence minimale</string>
     <string name="maximum_frequency">Fréquence maximale</string>
     <!-- GPU -->
     <string name="gpu">Processeur graphique</string>
     <string name="graphics_performance">Performances graphiques</string>
-    <string name="cpu_governor">CPU governor</string>
+    <string name="cpu_governor">Gouverneur du CPU</string>
     <!-- Performance Formats -->
     <string name="mhz_format">%1$d MHz</string>
     <!-- Quick Settings Tile -->
     <string name="qs_tile_pc_mode">Mode PC</string>
     <string name="qs_tile_on">Activées</string>
-    <string name="qs_tile_off">Désactivées</string>
+    <string name="qs_tile_off">Désactivé</string>
     <!-- Multitasking Screen -->
     <string name="multitasking">Multitâche</string>
     <string name="multitasking_summary">Barre latérale &amp; mode PC</string>
@@ -512,7 +512,7 @@
     <string name="dynamic_bar_event_ringer_summary">Silent, vibrate, and ring mode changes</string>
     <string name="dynamic_bar_event_vpn">VPN</string>
     <string name="dynamic_bar_event_vpn_summary">Active VPN connection indicator</string>
-    <string name="dynamic_bar_event_clipboard">Clipboard</string>
+    <string name="dynamic_bar_event_clipboard">Presse-papiers</string>
     <string name="dynamic_bar_event_clipboard_summary">Copied text and image preview</string>
     <string name="dynamic_bar_event_torch">Lampe torche</string>
     <string name="dynamic_bar_event_torch_summary">Flashlight toggle and brightness</string>
@@ -713,7 +713,7 @@
     <string name="ax_bravia_engine">Moteur de rendu AxBravia</string>
     <string name="ax_bravia_engine_summary">Color enhancement and sharpening</string>
     <string name="ax_bravia_engine_mode">Enhancement mode</string>
-    <string name="ax_bravia_engine_off">Désactivées</string>
+    <string name="ax_bravia_engine_off">Désactivé</string>
     <string name="ax_bravia_engine_vivid">Vif</string>
     <string name="ax_bravia_engine_natural">Naturel</string>
     <string name="ax_bravia_engine_cinema">Cinéma</string>
