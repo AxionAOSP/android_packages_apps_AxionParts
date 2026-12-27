@@ -124,8 +124,8 @@ private fun MultitaskingContent(
                         Intent().apply {
                             component =
                                 ComponentName(
-                                    "com.android.edge.bar",
-                                    "com.android.edge.bar.settings.SettingsActivity",
+                                    "com.android.axion.freeform",
+                                    "com.android.axion.freeform.activity.V3SettingsActivity",
                                 )
                             flags = Intent.FLAG_ACTIVITY_NEW_TASK
                         }
